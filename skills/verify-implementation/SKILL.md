@@ -45,6 +45,11 @@ List every behaviour the spec promises:
 
 Give each scenario one surface from [SURFACES.md](SURFACES.md).
 
+Check for a **verify skill**: a project-local `verify-*` skill under
+`.agents/skills/` or `.claude/skills/`. If one exists, read its feature map
+(`features/README.md`) and draw scenarios from the map file of each feature the
+change touches.
+
 Done when every spec line maps to at least one scenario.
 
 ## 3. Static gates
@@ -56,16 +61,26 @@ Done when they pass, or every failure is recorded.
 
 ## 4. Bring the system up
 
-Reuse a dev server or backend that is already running. If you start one, record
-it so step 7 can stop it. Run codegen and prepare steps only while no dev server
-is running, since they rewrite its build directory under it.
+If the project has a verify skill, launch with its Launch section, then run its
+Doctor check before you drive. Otherwise reuse a dev server or backend that is
+already running. If you start one, record it so step 7 can stop it. Run codegen
+and prepare steps only while no dev server is running, since they rewrite its
+build directory under it.
 
 Done when the target answers a request.
 
 ## 5. Exercise
 
-Read the [SURFACES.md](SURFACES.md) sections for the surfaces in your matrix.
-Run each scenario there and record pass or fail with its evidence.
+If the project has a verify skill, drive each scenario with its Drive section
+and hold evidence to its Evidence standards. For each feature the change
+touches, cover every entry point its map file lists. When the map's
+instructions fail or a touched feature has no map file, record it as **drift**
+for the report and leave the verify skill unchanged.
+
+Otherwise read the [SURFACES.md](SURFACES.md) sections for the surfaces in your
+matrix and run each scenario there.
+
+Record pass or fail for each scenario with its evidence.
 
 Some branches are hard to reach. Use the first method that works:
 
@@ -102,6 +117,7 @@ Done when every row is passed, fixed and re-passed, or escalated.
 
 ## 7. Restore and clean up
 
+- Run the verify skill's Cleanup section, if step 4 used it.
 - Revert every recorded state edit, then read it back to confirm.
 - Close the browser tabs you opened.
 - Stop the servers you started, unless the user is using them.
@@ -124,4 +140,5 @@ Then list:
 - each fix, with `file:line`;
 - escalations, with their diagnoses;
 - anything you could not verify, and why;
-- data you touched and restored.
+- data you touched and restored;
+- verify skill drift, with a suggestion to run `/maintain-verification-skill`.
