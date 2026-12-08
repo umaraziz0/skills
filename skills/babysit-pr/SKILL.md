@@ -1,7 +1,6 @@
 ---
 name: babysit-pr
-description: Watch the current branch's PR and fix CI until green or three attempts.
-disable-model-invocation: true
+description: Babysit the current branch's PR, fixing failing CI until green or three attempts. Use when the user asks to babysit a PR.
 ---
 
 # Babysit PR
