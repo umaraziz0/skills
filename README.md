@@ -7,6 +7,7 @@ Various project-agnostic engineering agent skills.
 - [Install with skills.sh](#install-with-skillssh)
 - [Available skills](#available-skills)
   - [Babysit PR](#babysit-pr)
+  - [Code review full](#code-review-full)
   - [Review PR breaking changes](#review-pr-breaking-changes)
   - [Tight review](#tight-review)
   - [Update docs](#update-docs)
@@ -43,6 +44,20 @@ Leave starting dirty paths uncommitted.
 
 ```sh
 /babysit-pr
+```
+
+### Code review full
+
+Matt Pocock's [`/code-review`](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review)
+with a Bugs axis adapted from Anthropic's
+[code-review plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review).
+Reviews the diff since a fixed point on three separate axes: Bugs, Standards,
+and Spec. Two bug hunters scan the diff in parallel, and an independent
+validator must confirm each candidate bug before it reaches the report.
+
+```sh
+/code-review-full main
+/code-review-full HEAD~3
 ```
 
 ### Review PR breaking changes
@@ -109,7 +124,7 @@ implementing.
 ### Implement with verify
 
 Matt Pocock's `/implement` skill with [`/verify-implementation`](#verify-implementation) added.
-Calls `tdd` and `code-review` skills; install them alongside this one.
+Calls the `tdd` skill and [`/code-review-full`](#code-review-full); install `tdd` alongside this one.
 
 ```sh
 /implement-with-verify

@@ -16,4 +16,4 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Once green, call the Skill tool with "verify-implementation", passing the spec and the change set. When the work spans several independent tickets, verify each ticket as it lands rather than once at the end. Implementation is done when every scenario in the verification matrix is pass, fixed, or escalated and answered by the user.
 
-Once verified, call the Skill tool with "code-review" to review the work.
+Once verified, call the Skill tool with "code-review-full" to review the work.
