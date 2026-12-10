@@ -1,6 +1,6 @@
 ---
 name: code-review-full
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along three axes: Bugs (does the change introduce real defects?), Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs the axes in parallel sub-agents, validates every bug before reporting it, and reports the axes side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) on three separate axes: Bugs, Standards, and Spec. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
 Three-axis review of the changes since a fixed point the user supplies:
@@ -64,10 +64,10 @@ Issue all sub-agent calls together, in the foreground: two Bug hunters, one Stan
 
 - Both diff commands and the commit list.
 - The spec title and summary, if found in step 2, so the hunters know the intent.
-- The high-signal bar and exclusion list below, pasted in full.
-- Hunter A's lens: "Scan the diff itself for obvious bugs. Do not read context outside the diff; do not flag anything you cannot validate from the diff alone."
+- The high-signal bar and exclusions below, pasted in full.
+- Hunter A's lens: "Scan the diff itself for obvious bugs. Work from the diff alone, and flag only what the diff alone proves."
 - Hunter B's lens: "Look for problems in the introduced code: incorrect logic, broken control or data flow, unhandled error paths, data loss, security holes at trust boundaries. Read surrounding code as needed to confirm, but flag only issues that sit in changed lines."
-- The brief: "Return candidate bugs as a list. For each: file, line, a one-sentence statement of the defect, and the concrete input or state that triggers the wrong output or crash. If you are not certain an issue is real, do not flag it. Under 400 words."
+- The brief: "Return candidate bugs as a list. For each: file, line, a one-sentence statement of the defect, and the concrete input or state that triggers the wrong output or crash. Under 400 words."
 
 **High-signal bar.** Flag only:
 
@@ -75,12 +75,12 @@ Issue all sub-agent calls together, in the foreground: two Bug hunters, one Stan
 - Code that will definitely produce wrong results, crash, or lose data, with a concrete trigger you can name.
 - A security hole the diff opens, with a concrete exploit path.
 
-**Do not flag:**
+**Exclusions.** These are never bugs for this review:
 
 - Pre-existing issues the diff does not touch or make worse.
 - Something that looks like a bug but is correct on a closer read.
 - Pedantic nitpicks a senior engineer would not raise.
-- Issues a linter, type checker, or compiler will catch (do not run them to check).
+- Issues a linter, type checker, or compiler will catch; judge this without running them.
 - Potential issues that depend on unlikely inputs or state you cannot name.
 - General quality concerns (test coverage, style, naming, performance) — the Standards axis owns those.
 - Code explicitly silenced with a lint-ignore or similar comment.
@@ -101,7 +101,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Validate the bugs
 
-Merge the two hunters' lists, dropping exact duplicates (same file, line, and defect). Then spawn one validator sub-agent per candidate bug, all in parallel, each with a fresh context. Each validator gets the diff commands, the spec title and summary, the single candidate bug, and the exclusion list from step 4, with the brief: "Confirm or reject this bug with high confidence. Read whatever code you need. Reply `CONFIRMED` or `REJECTED`, then one sentence of reasoning; if confirmed, restate the trigger in one sentence."
+Merge the two hunters' lists, dropping exact duplicates (same file, line, and defect). Then spawn one validator sub-agent per candidate bug, all in parallel, each with a fresh context. Each validator gets the diff commands, the spec title and summary, the single candidate bug, and the high-signal bar and exclusions from step 4, with the brief: "Confirm or reject this bug with high confidence. Read whatever code you need. Reply `CONFIRMED` or `REJECTED`, then one sentence of reasoning; if confirmed, restate the trigger in one sentence."
 
 Drop every candidate that is not `CONFIRMED`. Skip this step when the hunters returned nothing.
 
@@ -117,7 +117,6 @@ A change can pass one axis and fail another:
 
 - Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
 - Code that does what was asked, in house style, but crashes on an empty list → **Spec and Standards pass, Bugs fail.**
 
 Reporting them separately stops one axis from masking another.
