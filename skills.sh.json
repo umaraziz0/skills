@@ -7,7 +7,6 @@
         "babysit-pr",
         "code-review-full",
         "review-pr-breaking",
-        "tight-review",
         "update-docs",
         "verify-implementation",
         "implement-with-verify"
