@@ -58,7 +58,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn the review sub-agents in parallel
 
-Issue all sub-agent calls together, in the foreground: two Bug hunters, one Standards, one Spec. Give the Bug hunters and validators the strongest model available.
+Issue all sub-agent calls together, in the foreground: two Bug hunters, one Standards, one Spec.
 
 **Bug hunter sub-agent prompts** (two, with different lenses) should include:
 
