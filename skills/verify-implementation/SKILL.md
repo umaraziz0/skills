@@ -40,6 +40,9 @@ List every behaviour the spec promises:
 - each error or status branch;
 - validation rules;
 - edge data;
+- **access**, where the change touches sign-in, sessions, or a guarded route,
+  action, or record, on any surface: a signed-out caller, and each role or
+  owner the code distinguishes, including one it must refuse;
 - responsive and locale variants, where the change has UI;
 - the rendered look at each viewport, where the change has UI.
 
@@ -67,7 +70,10 @@ already running. If you start one, record it so step 7 can stop it. Run codegen
 and prepare steps only while no dev server is running, since they rewrite its
 build directory under it.
 
-Done when the target answers a request.
+For access rows, get a session for each actor: seeded accounts first,
+otherwise accounts you create as a recorded state edit.
+
+Done when the target answers a request, and each actor is signed in.
 
 ## 5. Exercise
 
@@ -105,7 +111,7 @@ Size every defect before you edit:
   behaviour. Examples: a wrong link or route name, a missing style variant, a
   wrong copy key, a missing null check.
 - **Major:** a fix that needs a judgement call. It changes intended behaviour,
-  an API, or a data shape, or its cause is unclear.
+  access, an API, or a data shape, or its cause is unclear.
 
 If you are unsure, treat the fix as major.
 

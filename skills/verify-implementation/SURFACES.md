@@ -27,6 +27,10 @@ matrix uses.
   payload.
 - Third-party widgets (captcha, payment iframes) often reject automation. Reach
   the branches behind them with a `stub` or `forced` method, and label it.
+- For access rows, load each guarded page as each actor. Confirm the redirect
+  or denial, and that the actor sees only the controls they may use. Then send
+  each hidden action's request directly as that actor: hiding a control does
+  not enforce access.
 - If the app supports dark mode, check it on surfaces where text colour
   matters.
 - When snapshots time out or the page is long, measure with script evaluation:
@@ -42,7 +46,9 @@ measurements, network status.
 - Cover:
   - a valid request;
   - each validation failure;
-  - missing or invalid auth;
+  - missing or invalid credentials;
+  - a signed-in caller without access: the wrong role, or another user's
+    record;
   - not found and conflict states;
   - rate limits, when the endpoint has them.
 - Assert the status, the body shape, and side effects: a DB row, a queued job,
@@ -57,6 +63,8 @@ Evidence: status line and the relevant body fields.
 
 - Run it with representative arguments, then with invalid ones.
 - Check the exit code, stdout and stderr, and the files or rows it changes.
+- For access rows, run it with no credentials and as each actor, and confirm
+  it touches only the records that actor owns.
 - For queued jobs, dispatch one, then watch the worker output or the logs until
   it finishes or fails.
 
