@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.0.0](https://github.com/umaraziz0/skills/compare/v3.1.0...v4.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tight-review:** tight-review is removed; use code-review-full.
+
+### Features
+
+* **babysit-pr:** allow model invocation when user asks to babysit a PR ([38a79c0](https://github.com/umaraziz0/skills/commit/38a79c09ec1d4d3c590c25476b24667e14df16ff))
+* **code-review-full:** add validated Bugs review axis ([3f0d83f](https://github.com/umaraziz0/skills/commit/3f0d83ff5a1338dd2ce78f78f2398b6f124688c0))
+* **code-review-full:** vendor upstream code-review skill unmodified ([75aeb1b](https://github.com/umaraziz0/skills/commit/75aeb1be2416d07a3a45b866b1000619ef646345))
+* **implement-with-verify:** review with code-review-full ([e544543](https://github.com/umaraziz0/skills/commit/e54454311bbdb7452ee31a5d1e355d6bfd7f9db9))
+* **tight-review:** remove skill in favour of code-review-full ([c2dd56a](https://github.com/umaraziz0/skills/commit/c2dd56a6bc4b9bf4af6533710234d6a2d69d84a1))
+
+
+### Bug Fixes
+
+* **cleanup-tests:** remove skill for caldoai `prune-tests` ([543dda9](https://github.com/umaraziz0/skills/commit/543dda9bddf3131540158019477a434e7486232c))
+* **file-pr:** deprecate skill, use mattpocock `pr` instead ([66299f4](https://github.com/umaraziz0/skills/commit/66299f48c71bfee12fc0660b14e8e40537d5f6ec))
+* **implement-with-verify:** commit once done, following upstream flow ([11c71e3](https://github.com/umaraziz0/skills/commit/11c71e3b255feb9155e380b3c423b111df6ae275))
+* **implement-with-verify:** fetch ticket's spec alongside the ticket ([1e20d11](https://github.com/umaraziz0/skills/commit/1e20d11d87e554fc48cb0691172b446ef1d130d8))
+* **implement-with-verify:** fix every review finding, not a chosen few ([cf52555](https://github.com/umaraziz0/skills/commit/cf52555efe9d6a3e799037980d4e4b9335af7fe3))
+* **update-docs:** add `disable-model-invocation: true` ([e87aa93](https://github.com/umaraziz0/skills/commit/e87aa9319d3564eb87d2df833c33fe1e403defd3))
+* **verify-implementation:** also explicitly check for authorization ([9796a91](https://github.com/umaraziz0/skills/commit/9796a91de185dbd3e729882d4f59eba586773c7e))
+* **verify-implementation:** update to work with pstack generated `verify-` skill ([abc828d](https://github.com/umaraziz0/skills/commit/abc828da0f6269e34c93afe4eb623c1de70c3a5d))
+
 ## [3.1.0](https://github.com/umaraziz0/skills/compare/v3.0.0...v3.1.0) (2026-11-14)
 
 
