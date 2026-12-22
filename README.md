@@ -51,7 +51,7 @@ Matt Pocock's [`/code-review`](https://github.com/mattpocock/skills/tree/main/sk
 with a Bugs axis adapted from Anthropic's
 [code-review plugin](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review).
 Reviews the diff since a fixed point on three separate axes: Bugs, Standards,
-and Spec. Two bug hunters scan the diff in parallel, and an independent
+and Spec. A bug hunter scans the diff, and an independent
 validator must confirm each candidate bug before it reaches the report.
 
 ```sh

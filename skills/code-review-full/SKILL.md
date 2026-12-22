@@ -58,15 +58,14 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn the review sub-agents in parallel
 
-Issue all sub-agent calls together, in the foreground: two Bug hunters, one Standards, one Spec.
+Issue all sub-agent calls together, in the foreground: one Bug hunter, one Standards, one Spec.
 
-**Bug hunter sub-agent prompts** (two, with different lenses) should include:
+**Bug hunter sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
-- The spec title and summary, if found in step 2, so the hunters know the intent.
+- The spec title and summary, if found in step 2, so the hunter knows the intent.
 - The high-signal bar and exclusions below, pasted in full.
-- Hunter A's lens: "Scan the diff itself for obvious bugs. Work from the diff alone, and flag only what the diff alone proves."
-- Hunter B's lens: "Look for problems in the introduced code: incorrect logic, broken control or data flow, unhandled error paths, data loss, security holes at trust boundaries. Read surrounding code as needed to confirm, but flag only issues that sit in changed lines."
+- The lens: "Account for every changed hunk. In the introduced code, look for incorrect logic, broken control or data flow, unhandled error paths, data loss, and security holes at trust boundaries. Then trace what the change affects elsewhere: callers, contracts, and removed behaviour that something still relies on. Read surrounding code as needed to confirm. Anchor each bug to the changed line that causes it, even when the breakage shows up in unchanged code."
 - The brief: "Return candidate bugs as a list. For each: file, line, a one-sentence statement of the defect, and the concrete input or state that triggers the wrong output or crash."
 
 **High-signal bar.** Flag only:
@@ -101,9 +100,9 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Validate the bugs
 
-Merge the two hunters' lists, dropping exact duplicates (same file, line, and defect). Then spawn one validator sub-agent per candidate bug, all in parallel, each with a fresh context. Each validator gets the diff commands, the spec title and summary, the single candidate bug, and the high-signal bar and exclusions from step 4, with the brief: "Confirm or reject this bug with high confidence. Read whatever code you need. Reply `CONFIRMED` or `REJECTED`, then one sentence of reasoning; if confirmed, restate the trigger in one sentence."
+Spawn one validator sub-agent per candidate bug, all in parallel, each with a fresh context. Each validator gets the diff commands, the spec title and summary, the single candidate bug, and the high-signal bar and exclusions from step 4, with the brief: "Confirm or reject this bug with high confidence. Read whatever code you need. Reply `CONFIRMED` or `REJECTED`, then one sentence of reasoning; if confirmed, restate the trigger in one sentence."
 
-Drop every candidate that is not `CONFIRMED`. Skip this step when the hunters returned nothing.
+Drop every candidate that is not `CONFIRMED`. Skip this step when the hunter returned nothing.
 
 ### 6. Aggregate
 
